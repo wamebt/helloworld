@@ -1,0 +1,201 @@
+{
+  "mediator": {
+    "urn": "urn:mediator:mfl",
+    "version": "1.0.0",
+    "name": "MFL Mediator",
+    "description": "Fetches facilities from Botswana MFL API",
+    "defaultChannelConfig": [
+      {
+        "methods": ["GET"],
+        "type": "http",
+        "whitelist": [],
+        "allow": ["test"],
+        "authType": "private",
+        "matchContentTypes": [],
+        "properties": [],
+        "status": "enabled",
+        "rewriteUrls": false,
+        "addAutoRewriteRules": true,
+        "autoRetryEnabled": false,
+        "autoRetryPeriodMinutes": 60,
+        "requestBody": true,
+        "responseBody": true,
+        "description": "Get locations from MFL API",
+        "urlPattern": "^/MFL/locations$",
+        "routes": [
+          {
+            "type": "http",
+            "status": "enabled",
+            "forwardAuthHeader": false,
+            "name": "MFL - Get Locations",
+            "secured": false,
+            "host": "172.20.4.54",
+            "port": 3001,
+            "path": "/locations",
+            "pathTransform": "",
+            "primary": true,
+            "username": "",
+            "password": ""
+          }
+        ],
+        "alerts": [],
+        "rewriteUrlsConfig": [],
+        "priority": 1,
+        "name": "MFL Locations"
+      },
+      {
+        "methods": ["GET"],
+        "type": "http",
+        "whitelist": [],
+        "allow": ["test"],
+        "authType": "private",
+        "matchContentTypes": [],
+        "properties": [],
+        "status": "enabled",
+        "rewriteUrls": false,
+        "addAutoRewriteRules": true,
+        "autoRetryEnabled": false,
+        "autoRetryPeriodMinutes": 60,
+        "requestBody": true,
+        "responseBody": true,
+        "description": "Get facilities from MFL API",
+        "urlPattern": "^/MFL/facilities$",
+        "routes": [
+          {
+            "type": "http",
+            "status": "enabled",
+            "forwardAuthHeader": false,
+            "name": "MFL - Get Facilities",
+            "secured": false,
+            "host": "172.20.4.54",
+            "port": 3001,
+            "path": "/facilities",
+            "pathTransform": "",
+            "primary": true,
+            "username": "",
+            "password": ""
+          }
+        ],
+        "alerts": [],
+        "rewriteUrlsConfig": [],
+        "priority": 2,
+        "name": "MFL Facilities"
+      },
+      {
+        "methods": ["GET"],
+        "type": "http",
+        "whitelist": [],
+        "allow": ["test"],
+        "authType": "private",
+        "matchContentTypes": [],
+        "properties": [],
+        "status": "enabled",
+        "rewriteUrls": false,
+        "addAutoRewriteRules": true,
+        "autoRetryEnabled": false,
+        "autoRetryPeriodMinutes": 60,
+        "requestBody": true,
+        "responseBody": true,
+        "description": "Get organizations from MFL API",
+        "urlPattern": "^/MFL/organizations$",
+        "routes": [
+          {
+            "type": "http",
+            "status": "enabled",
+            "forwardAuthHeader": false,
+            "name": "MFL - Get Organizations",
+            "secured": false,
+            "host": "172.20.4.54",
+            "port": 3001,
+            "path": "/organizations",
+            "pathTransform": "",
+            "primary": true,
+            "username": "",
+            "password": ""
+          }
+        ],
+        "alerts": [],
+        "rewriteUrlsConfig": [],
+        "priority": 3,
+        "name": "MFL Organizations"
+      },
+      {
+        "methods": ["GET"],
+        "type": "http",
+        "whitelist": [],
+        "allow": ["test"],
+        "authType": "private",
+        "matchContentTypes": [],
+        "properties": [],
+        "status": "enabled",
+        "rewriteUrls": false,
+        "addAutoRewriteRules": true,
+        "autoRetryEnabled": false,
+        "autoRetryPeriodMinutes": 60,
+        "requestBody": true,
+        "responseBody": true,
+        "description": "Get health care services from MFL API",
+        "urlPattern": "^/MFL/healthcareservices$",
+        "routes": [
+          {
+            "type": "http",
+            "status": "enabled",
+            "forwardAuthHeader": false,
+            "name": "MFL - Get Health Care Services",
+            "secured": false,
+            "host": "172.20.4.54",
+            "port": 3001,
+            "path": "/healthcareservices",
+            "pathTransform": "",
+            "primary": true,
+            "username": "",
+            "password": ""
+          }
+        ],
+        "alerts": [],
+        "rewriteUrlsConfig": [],
+        "priority": 4,
+        "name": "MFL Health Care Services"
+      }
+    ],
+    "endpoints": [
+      {
+        "name": "MFL Locations Endpoint",
+        "host": "172.20.4.54",
+        "path": "/locations",
+        "port": 3001,
+        "primary": true,
+        "forwardAuthHeader": false,
+        "status": "enabled",
+        "type": "http"
+      },
+      {
+        "name": "MFL Facilities Endpoint",
+        "host": "172.20.4.54",
+        "path": "/facilities",
+        "port": 3001,
+        "primary": false,
+        "forwardAuthHeader": false,
+        "status": "enabled",
+        "type": "http"
+      },
+      {
+        "name": "MFL Organizations Endpoint",
+        "host": "172.20.4.54",
+        "path": "/organizations",
+        "port": 3001,
+        "primary": false,
+        "forwardAuthHeader": false,
+        "status": "enabled",
+        "type": "http"
+      }
+    ]
+  },
+  "openhim": {
+    "apiURL": "https://localhost:8080",
+    "username": "root@openhim.org",
+    "password": "instant101",
+    "trustSelfSigned": true,
+    "urn": "urn:mediator:mfl"
+  }
+}
